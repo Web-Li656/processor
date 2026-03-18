@@ -1,0 +1,82 @@
+# 数据分析框架配置
+# 支持热加载，修改后无需重启程序
+
+# 框架核心配置
+framework:
+  # 热加载开关
+  hot_reload:
+    enabled: true
+    # 检查配置变更的间隔（秒）
+    interval: 5
+  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  log_level: INFO
+  # 最大处理记录数（0表示无限制）
+  max_records: 0
+
+# 数据源配置
+data_source:
+  # 默认数据源类型: csv, json
+  type: csv
+  # CSV配置
+  csv:
+    path: "data/sample_data.csv"
+    encoding: utf-8
+    delimiter: ","
+    has_header: true
+  # JSON配置
+  json:
+    path: "data/sample_data.json"
+    encoding: utf-8
+
+# 数据验证配置
+validation:
+  # 必填字段列表
+  required_fields:
+    - id
+    - name
+  # 数值范围验证
+  value_ranges:
+    age:
+      min: 0
+      max: 150
+    score:
+      min: 0
+      max: 100
+  # 自定义验证规则
+  custom_rules:
+    # 邮箱格式验证
+    email_pattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+
+# 输出配置
+output:
+  # 输出类型: console, csv, json
+  type: console
+  # 输出路径（当type为csv或json时有效）
+  path: "data/output_result.csv"
+  encoding: utf-8
+  # 是否包含原始数据
+  include_raw: false
+  # 是否包含验证结果详情
+  include_validation_details: true
+
+# 插件配置
+plugins:
+  # 插件目录路径
+  directory: "plugins"
+  # 启用的插件列表
+  enabled:
+    - csv_reader
+    - json_reader
+    - basic_validator
+  # 插件实例化模式: singleton, prototype
+  instance_mode: singleton
+  # 插件特定配置
+  configs:
+    csv_reader:
+      chunk_size: 1000
+      skip_empty_lines: true
+    json_reader:
+      parse_dates: true
+    basic_validator:
+      strict_mode: false
+      stop_on_first_error: false
