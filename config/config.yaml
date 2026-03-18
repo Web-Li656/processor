@@ -1,0 +1,58 @@
+# 数据分析框架配置
+# 支持热加载，修改后无需重启程序
+
+framework:
+  hot_reload:
+    enabled: true
+    interval: 5
+  log_level: INFO
+  max_records: 0
+
+data_source:
+  type: csv
+  csv:
+    path: "data/sample_data.csv"
+    encoding: utf-8
+    delimiter: ","
+    has_header: true
+  json:
+    path: "data/sample_data.json"
+    encoding: utf-8
+
+validation:
+  required_fields:
+    - id
+    - name
+  value_ranges:
+    age:
+      min: 0
+      max: 150
+    score:
+      min: 0
+      max: 100
+  custom_rules:
+    email_pattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+
+output:
+  type: console
+  path: "data/output_result.csv"
+  encoding: utf-8
+  include_raw: false
+  include_validation_details: true
+
+plugins:
+  directory: "plugins"
+  enabled:
+    - csv_reader
+    - json_reader
+    - basic_validator
+  instance_mode: singleton
+  configs:
+    csv_reader:
+      chunk_size: 1000
+      skip_empty_lines: true
+    json_reader:
+      parse_dates: true
+    basic_validator:
+      strict_mode: false
+      stop_on_first_error: false
